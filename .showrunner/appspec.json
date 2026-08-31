@@ -336,7 +336,38 @@
           }
         }
       ]
-    }
+    },
+    "alert_profiles": [
+      {
+        "id": "continuous",
+        "label": "Continuous demo",
+        "rules": [
+          {
+            "id": "flows_systemic_break",
+            "label": "Most flows failing (systemic)",
+            "kind": "require",
+            "source": "report",
+            "field": "flow_success_ratio",
+            "op": ">=",
+            "value": 0.9,
+            "scope": {
+              "kind": "demo"
+            },
+            "quorum": {
+              "op": ">=",
+              "count_pct": 60
+            },
+            "severity": "critical",
+            "enabled": true
+          }
+        ]
+      },
+      {
+        "id": "oneshot",
+        "label": "One-shot / PoC",
+        "rules": []
+      }
+    ]
   },
   "schema_version": 7
 }
